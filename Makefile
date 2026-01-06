@@ -1,13 +1,14 @@
 IMAGE ?= ac4zero:latest
 CONTAINER ?= ac4zero
+PLATFORM ?= linux/amd64
 
 .PHONY: build run stop logs rebuild
 
 build:
-	docker build -t $(IMAGE) .
+	docker build --platform $(PLATFORM) -t $(IMAGE) .
 
 run:
-	docker run --rm -p 8000:8000 --name $(CONTAINER) $(IMAGE)
+	docker run --platform $(PLATFORM) --rm -p 8000:8000 --name $(CONTAINER) $(IMAGE)
 
 stop:
 	-@docker stop $(CONTAINER) 2>/dev/null || true
